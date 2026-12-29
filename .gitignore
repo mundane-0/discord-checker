@@ -1,0 +1,24 @@
+# Sensitive — do NOT commit (contains your Discord webhook URL)
+config.json
+
+# Generated / large data files
+proxy.txt
+list.txt
+words.txt
+available.txt
+
+# Compiled binary
+discord-checker
+discord-checker.exe
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
