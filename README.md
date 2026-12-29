@@ -14,7 +14,8 @@ mkdir discord-checker
 cd discord-checker
 git clone https://github.com/mundane-0/discord-checker.git
 
-# Create the config file (Discord webhook)
+# (Optional) Create the config file for webhook notifications.
+# The checker works without it — available usernames are saved to available.txt.
 cat > config.json << 'CONFIG'
 {
   "webhook_url": "https://discord.com/api/webhooks/..."
@@ -38,7 +39,8 @@ mkdir discord-checker
 cd discord-checker
 git clone https://github.com/mundane-0/discord-checker.git
 
-REM Create the config file (Discord webhook)
+REM (Optional) Create the config file for webhook notifications.
+REM The checker works without it - available usernames are saved to available.txt.
 echo { "webhook_url": "https://discord.com/api/webhooks/..." } > config.json
 
 REM Build
@@ -52,7 +54,7 @@ discord-checker.exe -list=list.txt
 ```
 
 ## Files
-- `config.json`: configuration (webhook URL). **Do not commit** — contains a sensitive URL.
+- `config.json`: (optional) configuration (webhook URL). **Do not commit** — contains a sensitive URL. The checker runs fine without it.
 - `list.txt`: list of usernames to check (one per line).
 - `available.txt`: available usernames (generated automatically).
 - `proxy.txt`: proxy list (generated with `--download-proxies`).
@@ -60,5 +62,6 @@ discord-checker.exe -list=list.txt
 ## Notes
 - This project is an adaptation of [FromAways/discord-username-checker](https://github.com/FromAways/discord-username-checker).
 - `config.json` is gitignored (`.gitignore`) because it contains your personal Discord webhook URL.
+- **Webhook is optional.** If you do not create `config.json`, the checker still runs and saves available usernames to `available.txt`. Webhook notifications may fail or be unreliable depending on your Discord webhook setup — if notifications stop working, just rely on `available.txt`.
 - The `proxy.txt`, `list.txt`, `words.txt`, and `available.txt` files are not versioned.
 EOF
