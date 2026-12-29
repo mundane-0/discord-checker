@@ -1,63 +1,64 @@
 # Discord Username Checker
 
-Fork/adaptation de [FromAways/discord-username-checker](https://github.com/FromAways/discord-username-checker).
+Fork/adaptation of [FromAways/discord-username-checker](https://github.com/FromAways/discord-username-checker).
 
-Vérifie si un pseudonyme Discord est déjà pris ou disponible, avec support des proxies, des webhooks et de la vérification en arrière-plan.
+Checks whether a Discord username is already taken or available, with proxy support, webhooks, and background verification.
 
-## Prérequis
+## Prerequisites
 - Go 1.25+
 
-## Utilisation — Linux / macOS
+## Usage — Linux / macOS
 
 ```bash
 mkdir discord-checker
 cd discord-checker
 git clone https://github.com/mundane-0/discord-checker.git
 
-# Créer le fichier de configuration (webhook Discord)
-cat > config.json << 'EOF'
+# Create the config file (Discord webhook)
+cat > config.json << 'CONFIG'
 {
   "webhook_url": "https://discord.com/api/webhooks/..."
 }
-EOF
+CONFIG
 
-# Compiler
+# Build
 go build -o discord-checker .
 
-# Lancer (vérifie les pseudonymes de list.txt)
+# Launch (checks usernames from list.txt)
 ./discord-checker
 
-# Ou avec une liste personnalisée :
+# Or with a custom list:
 ./discord-checker -list=list.txt
 ```
 
-## Utilisation — Windows
+## Usage — Windows
 
 ```cmd
 mkdir discord-checker
 cd discord-checker
 git clone https://github.com/mundane-0/discord-checker.git
 
-REM Créer le fichier de configuration (webhook Discord)
+REM Create the config file (Discord webhook)
 echo { "webhook_url": "https://discord.com/api/webhooks/..." } > config.json
 
-REM Compiler
+REM Build
 go build -o discord-checker.exe .
 
-REM Lancer :
+REM Launch:
 discord-checker.exe
 
-REM Ou avec une liste personnalisée :
+REM Or with a custom list:
 discord-checker.exe -list=list.txt
 ```
 
-## Fichiers
-- `config.json` : configuration (webhook URL). **Ne pas committer** — contient une URL sensible.
-- `list.txt` : une liste de pseudonymes à vérifier (un par ligne).
-- `available.txt` : pseudonymes disponibles (généré automatiquement).
-- `proxy.txt` : liste de proxies (générée avec `--download-proxies`).
+## Files
+- `config.json`: configuration (webhook URL). **Do not commit** — contains a sensitive URL.
+- `list.txt`: list of usernames to check (one per line).
+- `available.txt`: available usernames (generated automatically).
+- `proxy.txt`: proxy list (generated with `--download-proxies`).
 
 ## Notes
-- Ce projet est une adaptation de [FromAways/discord-username-checker](https://github.com/FromAways/discord-username-checker).
-- `config.json` est ignoré par git (`.gitignore`) car il contient votre webhook Discord personnel.
-- Les fichiers `proxy.txt`, `list.txt`, `words.txt` et `available.txt` ne sont pas versionnés.
+- This project is an adaptation of [FromAways/discord-username-checker](https://github.com/FromAways/discord-username-checker).
+- `config.json` is gitignored (`.gitignore`) because it contains your personal Discord webhook URL.
+- The `proxy.txt`, `list.txt`, `words.txt`, and `available.txt` files are not versioned.
+EOF
