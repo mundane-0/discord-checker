@@ -53,6 +53,10 @@ REM Or with a custom list:
 discord-checker.exe -list=list.txt
 ```
 
+
+## Proxy sources
+Proxies are downloaded automatically when you pass `--download-proxies` (merged from public lists by: proxifly, FusionProxies, proxy-free, jetkai, proxmint, hookzof, clarketm, dwyl, proxyscrape, monosans, TheSpeedX, mmpx12, roosterkid, vakhov, sunny9577, zloi-user). You get working proxies out of the box — no manual setup needed.
+
 ## Files
 - `config.json`: (optional) configuration (webhook URL). **Do not commit** — contains a sensitive URL. The checker runs fine without it.
 - `list.txt`: list of usernames to check (one per line).
