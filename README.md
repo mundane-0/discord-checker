@@ -1,6 +1,6 @@
 # Discord Username Checker
 
-Fork/amélioration de [y0f/discord-user-checker](https://github.com/y0f/discord-user-checker).
+Fork/adaptation de [FromAways/discord-username-checker](https://github.com/FromAways/discord-username-checker).
 
 Vérifie si un pseudonyme Discord est déjà pris ou disponible, avec support des proxies, des webhooks et de la vérification en arrière-plan.
 
@@ -58,6 +58,6 @@ discord-checker.exe -list=list.txt
 - `proxy.txt` : liste de proxies (générée avec `--download-proxies`).
 
 ## Notes
-- Ce projet est une adaptation de [y0f/discord-user-checker](https://github.com/y0f/discord-user-checker).
+- Ce projet est une adaptation de [FromAways/discord-username-checker](https://github.com/FromAways/discord-username-checker).
 - `config.json` est ignoré par git (`.gitignore`) car il contient votre webhook Discord personnel.
 - Les fichiers `proxy.txt`, `list.txt`, `words.txt` et `available.txt` ne sont pas versionnés.
